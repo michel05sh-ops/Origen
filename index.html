@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Origen Aket</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0015;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .stack {
+      position: relative;
+      width: 100%;
+    }
+
+    .image-layer {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .background-img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .foreground-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .foreground-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0;
+      animation: fadeIn 3s forwards;       /* ← más rápido: 3 segundos */
+      animation-delay: 0.8s;               /* ← empieza después de 0.8s */
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Opcional: si quieres que sea aún más inmediato */
+    /* animation: fadeIn 2s forwards; animation-delay: 0.3s; */
+  </style>
+</head>
+<body>
+
+  <div class="stack">
+    <!-- Imagen de fondo (la oscura/larga) -->
+    <img 
+      class="image-layer background-img" 
+      src="origen.jpg" 
+      alt="Origen Aket fondo" 
+      loading="eager"
+    />
+
+    <!-- Capa superior que fadea (coloreada) -->
+    <div class="foreground-container">
+      <img 
+        class="foreground-img" 
+        src="aket.png" 
+        alt="Aket coloreado" 
+        loading="eager"
+      />
+    </div>
+  </div>
+
+</body>
+</html>
